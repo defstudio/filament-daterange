@@ -18,6 +18,8 @@ Laravel discovers the package automatically. The asset command publishes the cal
 
 ## Form field
 
+<img src="images/date-range-picker-en.png" width="460" alt="Form field with a March date range selected and the From and To controls visible">
+
 ```php
 use DefStudio\FilamentDaterange\Forms\Components\DateRangePicker;
 
@@ -35,6 +37,8 @@ An empty optional field saves as `null`. A filled field saves as an array of civ
 To persist the value in one Eloquent attribute, use a nullable JSON column in your application and cast the attribute to `array`. The same array works for defaults and when filling an existing record. Use `allowOpenEnded()` when a form should accept a single date. The missing endpoint is then `null`.
 
 ## Table filter
+
+<img src="images/date-range-filter-en.png" width="790" alt="Filament table filtered by a date range, with the selected range and clear button visible">
 
 ```php
 use DefStudio\FilamentDaterange\Tables\Filters\DateRangeFilter;
@@ -73,7 +77,7 @@ DateRangePicker::make('period')
     ->disableClear();
 ```
 
-`disableClear()` hides the controls for clearing individual dates. Use `required()` on a form field to require a complete range at submission. A table filter can still be cleared through Filament's table reset.
+When a range has a start or end date, the field shows a clear button in place of the calendar icon. `disableClear()` hides this button and the controls for clearing individual dates. Use `required()` on a form field to require a complete range at submission. A table filter can still be cleared through Filament's table reset.
 
 ## Development
 

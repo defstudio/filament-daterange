@@ -7,6 +7,7 @@ return [
     'to' => 'To',
     'since' => 'From :date',
     'until' => 'Through :date',
+    'clear_range' => 'Clear date range',
     'clear_from' => 'Clear start date',
     'clear_to' => 'Clear end date',
     'previous_month' => 'Previous month',

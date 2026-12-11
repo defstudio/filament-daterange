@@ -208,12 +208,10 @@ export default function dateRangePicker({ state, locale, labels, autoFocus, pres
 
             this.state = { from: this.from, to: this.to, [this.endpoint]: key }
 
-            if (this[other]) {
-                this.close()
-                return
+            if (!this[other]) {
+                this.endpoint = other
             }
 
-            this.endpoint = other
             this.focusedDate = key
             this.focusDay()
         },
@@ -237,6 +235,20 @@ export default function dateRangePicker({ state, locale, labels, autoFocus, pres
             const range = { from: this.from, to: this.to, [endpoint]: null }
             this.state = range.from || range.to ? range : null
             this.selectEndpoint(endpoint)
+        },
+
+        clearRange() {
+            if (clearDisabled) {
+                return
+            }
+
+            this.state = null
+
+            if (this.isOpen()) {
+                this.close()
+            } else {
+                this.$refs.trigger.focus()
+            }
         },
 
         setMonth(year, month) {

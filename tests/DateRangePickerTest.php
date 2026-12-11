@@ -61,8 +61,11 @@ test('the picker renders complete valid presets and can hide clearing controls',
             ->assertSee('Leap day')
             ->assertDontSee('Invalid shortcut')
             ->assertDontSee('Incomplete shortcut')
-            ->assertDontSeeHtml('clearEndpoint('),
+            ->assertDontSeeHtml('clearEndpoint(')
+            ->assertDontSeeHtml('clearRange()'),
     );
 
-    Livewire::test(RangeForm::class)->assertSeeHtml('clearEndpoint(');
+    Livewire::test(RangeForm::class)
+        ->assertSeeHtml('clearEndpoint(')
+        ->assertSeeHtml('clearRange()');
 });

@@ -38,24 +38,43 @@
         x-on:focusout="if ($event.relatedTarget && ! $el.contains($event.relatedTarget) && isOpen()) close(false)"
     >
         <x-filament::input.wrapper :disabled="$isDisabled" :valid="! $isInvalid">
-            <button
-                id="{{ $id }}"
-                type="button"
-                x-ref="trigger"
-                class="fi-date-range-trigger"
-                aria-haspopup="dialog"
-                aria-controls="{{ $id }}-calendar"
-                aria-expanded="false"
-                @if ($isInvalid) aria-invalid="true" @endif
-                @disabled($isDisabled)
-                x-on:click="toggle()"
-                x-on:keydown.arrow-down.prevent.stop="if (! isOpen()) toggle()"
-                x-bind:aria-label="@js($labelText) + ', ' + summary"
-                x-bind:class="{ 'fi-date-range-placeholder': ! from && ! to }"
-            >
-                <span wire:ignore x-text="summary">{{ $labels['placeholder'] }}</span>
-                <x-filament::icon icon="heroicon-m-calendar-days" class="fi-date-range-trigger-icon" />
-            </button>
+            <div class="fi-date-range-input">
+                <button
+                    id="{{ $id }}"
+                    type="button"
+                    x-ref="trigger"
+                    class="fi-date-range-trigger"
+                    aria-haspopup="dialog"
+                    aria-controls="{{ $id }}-calendar"
+                    aria-expanded="false"
+                    @if ($isInvalid) aria-invalid="true" @endif
+                    @disabled($isDisabled)
+                    x-on:click="toggle()"
+                    x-on:keydown.arrow-down.prevent.stop="if (! isOpen()) toggle()"
+                    x-bind:aria-label="@js($labelText) + ', ' + summary"
+                    x-bind:class="{ 'fi-date-range-placeholder': ! from && ! to }"
+                >
+                    <span wire:ignore x-text="summary">{{ $labels['placeholder'] }}</span>
+                    <x-filament::icon
+                        icon="heroicon-m-calendar-days"
+                        class="fi-date-range-trigger-icon"
+                        x-show="{{ $clearDisabled || $isDisabled ? 'true' : '! from && ! to' }}"
+                    />
+                </button>
+
+                @if (! $clearDisabled && ! $isDisabled)
+                    <x-filament::icon-button
+                        icon="heroicon-m-x-mark"
+                        color="gray"
+                        size="sm"
+                        class="fi-date-range-clear"
+                        :label="__('filament-daterange::daterange.clear_range')"
+                        style="display: none"
+                        x-show="from || to"
+                        x-on:click.stop="clearRange()"
+                    />
+                @endif
+            </div>
         </x-filament::input.wrapper>
 
         <div

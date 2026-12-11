@@ -7,6 +7,7 @@ return [
     'to' => 'A',
     'since' => 'Dal :date',
     'until' => 'Fino al :date',
+    'clear_range' => 'Cancella l’intervallo di date',
     'clear_from' => 'Cancella la data iniziale',
     'clear_to' => 'Cancella la data finale',
     'previous_month' => 'Mese precedente',
