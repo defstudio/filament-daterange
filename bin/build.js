@@ -29,24 +29,27 @@ const defaultOptions = {
         name: 'watchPlugin',
         setup: function (build) {
             build.onStart(() => {
-                console.log(`Build started at ${new Date(Date.now()).toLocaleTimeString()}: ${build.initialOptions.outfile}`)
+                console.log(`Build started at ${new Date(Date.now()).toLocaleTimeString()}`)
             })
 
             build.onEnd((result) => {
                 if (result.errors.length > 0) {
                     console.log(`Build failed at ${new Date(Date.now()).toLocaleTimeString()}: ${build.initialOptions.outfile}`, result.errors)
                 } else {
-                    console.log(`Build finished at ${new Date(Date.now()).toLocaleTimeString()}: ${build.initialOptions.outfile}`)
+                    console.log(`Build finished at ${new Date(Date.now()).toLocaleTimeString()}`)
                 }
             })
         }
     }],
 }
 
-compile({
+await compile({
     ...defaultOptions,
-    entryPoints: ['./resources/js/index.js'],
-    outfile: './resources/dist/skeleton.js',
-}).then(() => {
-    console.log(`Build completed for skeleton.js`)
+    entryPoints: [
+        './resources/js/date-range-picker.js',
+        './resources/css/date-range-picker.css',
+    ],
+    entryNames: '[name]',
+    format: 'esm',
+    outdir: './resources/dist',
 })

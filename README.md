@@ -1,76 +1,73 @@
-# :package_description
+# Filament Date Range
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/:vendor_slug/:package_slug.svg?style=flat-square)](https://packagist.org/packages/:vendor_slug/:package_slug)
-[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/:vendor_slug/:package_slug/run-tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/:vendor_slug/:package_slug/actions?query=workflow%3Arun-tests+branch%3Amain)
-[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/:vendor_slug/:package_slug/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/:vendor_slug/:package_slug/actions?query=workflow%3A"Fix+PHP+code+styling"+branch%3Amain)
-[![Total Downloads](https://img.shields.io/packagist/dt/:vendor_slug/:package_slug.svg?style=flat-square)](https://packagist.org/packages/:vendor_slug/:package_slug)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/def-studio/filament-daterange.svg?style=flat-square)](https://packagist.org/packages/def-studio/filament-daterange)
+[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/defstudio/filament-daterange/tests.yml?branch=5.x&label=tests&style=flat-square)](https://github.com/defstudio/filament-daterange/actions/workflows/tests.yml)
+[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/defstudio/filament-daterange/fix-code-style.yml?branch=5.x&label=code%20style&style=flat-square)](https://github.com/defstudio/filament-daterange/actions/workflows/fix-code-style.yml)
+[![Total Downloads](https://img.shields.io/packagist/dt/def-studio/filament-daterange.svg?style=flat-square)](https://packagist.org/packages/def-studio/filament-daterange)
 
-<!--delete-->
----
-This repo can be used to scaffold a Filament plugin. Follow these steps to get started:
-
-1. Press the "Use this template" button at the top of this repo to create a new repo with the contents of this skeleton.
-2. Run "php ./configure.php" to run a script that will replace all placeholders throughout all the files.
-3. Make something great!
----
-<!--/delete-->
-
-This is where your description should go. Limit it to a paragraph or two. Consider adding a small example.
+Choose a start and end date in one calendar, or use the same picker to filter a Filament table by date. This package supports Filament 5.
 
 ## Installation
 
-You can install the package via composer:
-
 ```bash
-composer require :vendor_slug/:package_slug
+composer require def-studio/filament-daterange
+php artisan filament:assets
 ```
 
-> [!IMPORTANT]
-> If you have not set up a custom theme and are using Filament Panels follow the instructions in the [Filament Docs](https://filamentphp.com/docs/4.x/styling/overview#creating-a-custom-theme) first.
+Laravel discovers the package automatically. The asset command publishes the calendar's JavaScript and CSS to the application's public directory. Run it when deploying a new version of the package.
 
-After setting up a custom theme add the plugin's views to your theme css file or your app's css file if using the standalone packages.
-
-```css
-@source '../../../../vendor/:vendor_slug/:package_slug/resources/**/*.blade.php';
-```
-
-You can publish and run the migrations with:
-
-```bash
-php artisan vendor:publish --tag=":package_slug-migrations"
-php artisan migrate
-```
-
-You can publish the config file with:
-
-```bash
-php artisan vendor:publish --tag=":package_slug-config"
-```
-
-Optionally, you can publish the views using
-
-```bash
-php artisan vendor:publish --tag=":package_slug-views"
-```
-
-This is the contents of the published config file:
+## Form field
 
 ```php
-return [
-];
+use DefStudio\FilamentDaterange\Forms\Components\DateRangePicker;
+
+DateRangePicker::make('period')
+    ->label('Booking period')
+    ->required();
 ```
 
-## Usage
+An empty optional field saves as `null`. A filled field saves as an array of civil dates in `YYYY-MM-DD` format.
 
 ```php
-$variable = new VendorName\Skeleton();
-echo $variable->echoPhrase('Hello, VendorName!');
+['from' => '2024-03-30', 'to' => '2024-04-02']
 ```
 
-## Testing
+To persist the value in one Eloquent attribute, use a nullable JSON column in your application and cast the attribute to `array`. The same array works for defaults and when filling an existing record. Use `allowOpenEnded()` when a form should accept a single date. The missing endpoint is then `null`.
+
+## Table filter
+
+```php
+use DefStudio\FilamentDaterange\Tables\Filters\DateRangeFilter;
+
+return $table->filters([
+    DateRangeFilter::make('created_at'),
+
+    DateRangeFilter::make('publication')
+        ->label('Publication date')
+        ->column('published_on')
+        ->dateOnly(),
+]);
+```
+
+The filter uses its name as the column by default. With **From** alone, it includes that day and later days. With **To** alone, it includes that day and earlier days. With both, it includes both days and the days between them. The filter follows the table's apply and reset behavior.
+
+For timestamp columns, the filter interprets dates in the application timezone and assumes the stored timestamps are UTC. It includes the start of **From** and compares against the start of the day after **To**, so it includes fractional seconds on the final day. Set the timezones explicitly when your application uses a different convention.
+
+```php
+DateRangeFilter::make('created_at')
+    ->timezone('Europe/Rome')
+    ->storageTimezone('UTC');
+```
+
+Use `dateOnly()` for SQL `DATE` columns. The filter compares the calendar dates directly.
+
+## Development
 
 ```bash
+npm install
+npm run build
 composer test
+composer analyse
 ```
 
 ## Changelog
@@ -87,7 +84,7 @@ Please review [our security policy](.github/SECURITY.md) on how to report securi
 
 ## Credits
 
-- [:author_name](https://github.com/:author_username)
+- [Fabio Ivona](https://github.com/fabio-ivona)
 - [All Contributors](../../contributors)
 
 ## License
