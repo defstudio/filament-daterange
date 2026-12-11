@@ -1,0 +1,212 @@
+.fi-date-range {
+    --fi-range-surface: var(--color-white, #fff);
+    --fi-range-text: var(--color-gray-950, #111827);
+    --fi-range-secondary: var(--color-gray-600, #4b5563);
+    --fi-range-border: var(--color-gray-200, #e5e7eb);
+    --fi-range-accent: var(--color-primary-700, #1d4ed8);
+    --fi-range-tint: color-mix(in srgb, var(--fi-range-accent) 10%, var(--fi-range-surface));
+    --fi-range-hover: color-mix(in srgb, var(--fi-range-text) 6%, var(--fi-range-surface));
+    --fi-range-selected-text: var(--fi-range-surface);
+}
+
+.dark .fi-date-range {
+    --fi-range-surface: var(--color-gray-900, #111827);
+    --fi-range-text: var(--color-white, #fff);
+    --fi-range-secondary: var(--color-gray-400, #9ca3af);
+    --fi-range-border: var(--color-gray-700, #374151);
+    --fi-range-accent: var(--color-primary-400, #60a5fa);
+}
+
+.fi-date-range-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    padding: 0.375rem 0.75rem;
+    color: var(--fi-range-text);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    text-align: start;
+    cursor: pointer;
+}
+
+.fi-date-range-trigger-icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--fi-range-secondary);
+}
+
+.fi-date-range-trigger:focus-visible {
+    outline: none;
+}
+
+.fi-date-range-trigger:disabled {
+    cursor: default;
+}
+
+.fi-date-range-placeholder,
+.fi-date-range-trigger:disabled {
+    color: var(--fi-range-secondary);
+}
+
+.fi-date-range-panel {
+    position: absolute;
+    z-index: 25;
+    width: min(21rem, calc(100vw - 1.5rem));
+    max-height: min(30rem, calc(100dvh - 1.5rem));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem;
+    border: 1px solid var(--fi-range-border);
+    border-radius: 0.75rem;
+    background: var(--fi-range-surface);
+    box-shadow: 0 10px 24px -8px rgb(0 0 0 / 25%);
+    color: var(--fi-range-text);
+}
+
+.fi-date-range-endpoints {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.fi-date-range-endpoint {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border: 1px solid var(--fi-range-border);
+    border-radius: 0.5rem;
+}
+
+.fi-date-range-endpoint.fi-active {
+    border-color: var(--fi-range-accent);
+    background: var(--fi-range-tint);
+}
+
+.fi-date-range-endpoint > button:first-child {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0.375rem 0.5rem;
+    color: var(--fi-range-secondary);
+    font-size: 0.75rem;
+    text-align: start;
+    cursor: pointer;
+}
+
+.fi-date-range-endpoint strong {
+    display: block;
+    color: var(--fi-range-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.fi-date-range-navigation {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 4.25rem auto;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.fi-date-range-navigation :is(select, input) {
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    border-radius: 0.25rem;
+    background: var(--fi-range-surface);
+    color: var(--fi-range-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.fi-date-range-navigation input {
+    padding-inline: 0.25rem;
+    text-align: center;
+    appearance: textfield;
+}
+
+.fi-date-range-navigation input::-webkit-inner-spin-button {
+    appearance: none;
+}
+
+[dir='rtl'] .fi-date-range-navigation > button svg {
+    transform: scaleX(-1);
+}
+
+.fi-date-range-week,
+.fi-date-range-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+}
+
+.fi-date-range-weekdays {
+    margin-bottom: 0.25rem;
+    color: var(--fi-range-secondary);
+    font-size: 0.75rem;
+}
+
+.fi-date-range-week {
+    margin-block: 0.125rem;
+}
+
+.fi-date-range-week > .fi-in-range {
+    background: var(--fi-range-tint);
+}
+
+.fi-date-range-day {
+    width: 100%;
+    min-height: 2rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.fi-date-range-day:hover:not([aria-disabled='true'], .fi-selected) {
+    background: var(--fi-range-hover);
+}
+
+.fi-date-range-day[aria-current='date']:not(.fi-selected) {
+    color: var(--fi-range-accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.fi-date-range-day[aria-disabled='true']:not(.fi-selected) {
+    color: var(--fi-range-secondary);
+    opacity: 0.7;
+    cursor: default;
+}
+
+.fi-date-range-day.fi-selected {
+    background: var(--fi-range-accent);
+    color: var(--fi-range-selected-text);
+    font-weight: 600;
+}
+
+.fi-date-range-panel :is(button, select, input):focus-visible {
+    outline: 2px solid var(--fi-range-accent);
+    outline-offset: -2px;
+}
+
+.fi-date-range-panel .fi-selected:focus-visible {
+    outline-color: var(--fi-range-selected-text);
+    outline-offset: -4px;
+}
+
+.fi-date-range-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
