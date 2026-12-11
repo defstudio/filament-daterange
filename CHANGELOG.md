@@ -2,6 +2,17 @@
 
 All notable changes to `filament-daterange` will be documented in this file.
 
+## 5.0.1 - 2026-12-11
+
+### What's Changed
+
+- **add clear button to date range picker** by fabio-ivona
+- **Merge remote-tracking branch 'origin/5.x' into 5.x** by fabio-ivona
+- **fix changelog update workflow credentials** by fabio-ivona
+- **Update CHANGELOG** by fabio-ivona
+
+**Full Changelog**: https://github.com/defstudio/filament-daterange/compare/5.0.0...5.0.1
+
 ## 5.0.0 - 2026-12-11
 
 **Full Changelog**: https://github.com/defstudio/filament-daterange/commits/5.0.0
