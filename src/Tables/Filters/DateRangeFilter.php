@@ -21,6 +21,11 @@ class DateRangeFilter extends BaseFilter
 
     protected string | Closure $storageTimezone = 'UTC';
 
+    protected bool | Closure $isClearDisabled = false;
+
+    /** @var array<string, array{from: string, to: string}> | Closure */
+    protected array | Closure $ranges = [];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -28,7 +33,9 @@ class DateRangeFilter extends BaseFilter
         $this->schema(fn (): array => [
             DateRangePicker::make('range')
                 ->label($this->getLabel())
-                ->allowOpenEnded(),
+                ->allowOpenEnded()
+                ->ranges(fn (): array => $this->evaluate($this->ranges))
+                ->disableClear(fn (): bool => $this->evaluate($this->isClearDisabled)),
         ]);
 
         $this->query(function (Builder $query, array $data): void {
@@ -46,7 +53,7 @@ class DateRangeFilter extends BaseFilter
             }
 
             if ($range['to'] !== null) {
-                $query->where($column, $dateOnly ? '<=' : '<', $dateOnly ? $range['to'] : $this->midnight($range['to'], nextDay: true));
+                $this->applyUpperBound($query, $column, $range['to'], $dateOnly);
             }
         });
 
@@ -99,6 +106,46 @@ class DateRangeFilter extends BaseFilter
         $this->storageTimezone = $timezone;
 
         return $this;
+    }
+
+    /** @param array<string, array{from: string, to: string}> | Closure $ranges */
+    public function ranges(array | Closure $ranges): static
+    {
+        $this->ranges = $ranges;
+
+        return $this;
+    }
+
+    public function disableClear(bool | Closure $condition = true): static
+    {
+        $this->isClearDisabled = $condition;
+
+        return $this;
+    }
+
+    /** @param Builder<*> $query */
+    protected function applyUpperBound(Builder $query, string $column, string $date, bool $dateOnly): void
+    {
+        if (! $dateOnly) {
+            $query->where($column, '<', $this->midnight($date, nextDay: true));
+
+            return;
+        }
+
+        if ($query->getModel()->getConnection()->getDriverName() !== 'sqlite') {
+            $query->where($column, '<=', $date);
+
+            return;
+        }
+
+        // SQLite can store timestamps as text even in DATE columns.
+        if ($date === '9999-12-31') {
+            $query->whereDate($column, '<=', $date);
+
+            return;
+        }
+
+        $query->where($column, '<', CarbonImmutable::parse($date, 'UTC')->addDay()->toDateString());
     }
 
     protected function midnight(string $date, bool $nextDay = false): CarbonImmutable

@@ -1,5 +1,6 @@
 <?php
 
+use DefStudio\FilamentDaterange\Forms\Components\DateRangePicker;
 use DefStudio\FilamentDaterange\Tests\Fixtures\RangeForm;
 use Livewire\Livewire;
 
@@ -46,3 +47,22 @@ it('rejects an empty required range', function (mixed $range) {
     'empty array' => [[]],
     'empty bounds' => [['from' => null, 'to' => null]],
 ]);
+
+test('the picker renders complete valid presets and can hide clearing controls', function () {
+    DateRangePicker::configureUsing(
+        fn (DateRangePicker $picker) => $picker
+            ->ranges(fn (): array => [
+                'Leap day' => ['from' => '2024-02-29', 'to' => '2024-02-29'],
+                'Invalid shortcut' => ['from' => '2024-02-30', 'to' => '2024-03-01'],
+                'Incomplete shortcut' => ['from' => '2024-02-29'],
+            ])
+            ->disableClear(fn (): bool => true),
+        fn () => Livewire::test(RangeForm::class)
+            ->assertSee('Leap day')
+            ->assertDontSee('Invalid shortcut')
+            ->assertDontSee('Incomplete shortcut')
+            ->assertDontSeeHtml('clearEndpoint('),
+    );
+
+    Livewire::test(RangeForm::class)->assertSeeHtml('clearEndpoint(');
+});

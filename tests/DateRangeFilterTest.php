@@ -18,8 +18,8 @@ beforeEach(function () {
     RangeRecord::query()->insert([
         ['name' => 'Before', 'created_at' => '2024-03-30 22:59:59.999999', 'published_on' => '2024-03-30'],
         ['name' => 'Start', 'created_at' => '2024-03-30 23:00:00', 'published_on' => '2024-03-31'],
-        ['name' => 'End', 'created_at' => '2024-03-31 21:59:59.999999', 'published_on' => '2024-03-31'],
-        ['name' => 'After', 'created_at' => '2024-03-31 22:00:00', 'published_on' => '2024-04-01'],
+        ['name' => 'End', 'created_at' => '2024-03-31 21:59:59.999999', 'published_on' => '2024-03-31 21:59:59.999999'],
+        ['name' => 'After', 'created_at' => '2024-03-31 22:00:00', 'published_on' => '2024-04-01 00:00:00'],
         ['name' => 'Undated', 'created_at' => null, 'published_on' => null],
     ]);
 });
@@ -94,4 +94,15 @@ it('converts boundaries to a configured storage timezone', function () {
 
     expect($baseQuery->getConnection()->prepareBindings($baseQuery->getBindings()))
         ->toBe(['2024-03-30 19:00:00', '2024-03-31 18:00:00']);
+});
+
+test('the filter passes its presets and clear option to the calendar', function () {
+    DateRangeFilter::configureUsing(
+        fn (DateRangeFilter $filter) => $filter
+            ->ranges(['Last quarter' => ['from' => '2024-01-01', 'to' => '2024-03-31']])
+            ->disableClear(),
+        fn () => Livewire::test(RangeTable::class)
+            ->assertSee('Last quarter')
+            ->assertDontSeeHtml('clearEndpoint('),
+    );
 });

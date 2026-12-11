@@ -2,6 +2,7 @@
 
 return [
     'placeholder' => 'Seleziona un intervallo di date',
+    'presets' => 'Intervalli predefiniti',
     'from' => 'Da',
     'to' => 'A',
     'since' => 'Dal :date',

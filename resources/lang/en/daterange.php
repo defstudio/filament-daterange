@@ -2,6 +2,7 @@
 
 return [
     'placeholder' => 'Select a date range',
+    'presets' => 'Preset ranges',
     'from' => 'From',
     'to' => 'To',
     'since' => 'From :date',

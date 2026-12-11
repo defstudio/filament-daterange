@@ -7,6 +7,9 @@
     $statePath = $getStatePath();
     $isDisabled = $isDisabled();
     $isInvalid = $errors->has($statePath);
+    $ranges = $getRanges();
+    $presetRanges = array_values($ranges);
+    $clearDisabled = $isClearDisabled();
     $label = $getLabel();
     $labelText = $label instanceof Htmlable ? trim(strip_tags($label->toHtml())) : $label;
     $labels = [
@@ -19,11 +22,14 @@
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     <div
         {{ $getExtraAttributeBag()->class(['fi-date-range']) }}
+        wire:key="{{ $id }}-{{ sha1(serialize([$ranges, $clearDisabled])) }}"
         x-load
         x-load-src="{{ FilamentAsset::getAlpineComponentSrc('date-range-picker', 'def-studio/filament-daterange') }}"
         x-data="dateRangePicker({
             state: $wire.{{ $applyStateBindingModifiers('$entangle(' . Js::from($statePath) . ')') }},
             locale: @js(app()->getLocale()),
+            presetRanges: @js($presetRanges),
+            clearDisabled: @js($clearDisabled),
             labels: @js($labels),
             autoFocus: @js($isAutofocused() && ! $isDisabled),
         })"
@@ -74,17 +80,32 @@
                             <strong x-show="{{ $side }}" x-text="formatDate({{ $side }})"></strong>
                         </button>
 
-                        <x-filament::icon-button
-                            icon="heroicon-m-x-mark"
-                            color="gray"
-                            size="sm"
-                            :label="__('filament-daterange::daterange.clear_' . $side)"
-                            x-show="{{ $side }}"
-                            :x-on:click="'clearEndpoint(' . Js::from($side) . ')'"
-                        />
+                        @unless ($clearDisabled)
+                            <x-filament::icon-button
+                                icon="heroicon-m-x-mark"
+                                color="gray"
+                                size="sm"
+                                :label="__('filament-daterange::daterange.clear_' . $side)"
+                                x-show="{{ $side }}"
+                                :x-on:click="'clearEndpoint(' . Js::from($side) . ')'"
+                            />
+                        @endunless
                     </div>
                 @endforeach
             </div>
+
+            @if ($ranges !== [])
+                <select
+                    class="fi-date-range-presets"
+                    aria-label="{{ __('filament-daterange::daterange.presets') }}"
+                    x-on:change="selectPreset($event.target.value); $event.target.value = ''"
+                >
+                    <option value="">{{ __('filament-daterange::daterange.presets') }}</option>
+                    @foreach (array_keys($ranges) as $index => $presetLabel)
+                        <option value="{{ $index }}">{{ $presetLabel }}</option>
+                    @endforeach
+                </select>
+            @endif
 
             <div class="fi-date-range-navigation">
                 <x-filament::icon-button

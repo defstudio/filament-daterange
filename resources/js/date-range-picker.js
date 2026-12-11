@@ -25,7 +25,7 @@ function calendarLocale(locale) {
     }
 }
 
-export default function dateRangePicker({ state, locale, labels, autoFocus }) {
+export default function dateRangePicker({ state, locale, labels, autoFocus, presetRanges = [], clearDisabled = false }) {
     const language = calendarLocale(locale)
     const format = (options) => new Intl.DateTimeFormat(language, {
         calendar: 'gregory',
@@ -218,7 +218,22 @@ export default function dateRangePicker({ state, locale, labels, autoFocus }) {
             this.focusDay()
         },
 
+        selectPreset(index) {
+            const range = presetRanges[index]
+
+            if (!range) {
+                return
+            }
+
+            this.state = { from: range.from, to: range.to }
+            this.close()
+        },
+
         clearEndpoint(endpoint) {
+            if (clearDisabled) {
+                return
+            }
+
             const range = { from: this.from, to: this.to, [endpoint]: null }
             this.state = range.from || range.to ? range : null
             this.selectEndpoint(endpoint)

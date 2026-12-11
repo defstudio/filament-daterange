@@ -61,6 +61,20 @@ DateRangeFilter::make('created_at')
 
 Use `dateOnly()` for SQL `DATE` columns. The filter compares the calendar dates directly.
 
+## Preset ranges
+
+Use `ranges()` on a picker or table filter to add a shortcut for a complete period. Labels are the array keys and both dates use ISO format. Pass a closure for presets that change with the current date.
+
+```php
+DateRangePicker::make('period')
+    ->ranges([
+        'First quarter' => ['from' => '2024-01-01', 'to' => '2024-03-31'],
+    ])
+    ->disableClear();
+```
+
+`disableClear()` hides the controls for clearing individual dates. Use `required()` on a form field to require a complete range at submission. A table filter can still be cleared through Filament's table reset.
+
 ## Development
 
 ```bash

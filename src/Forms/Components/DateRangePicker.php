@@ -12,6 +12,11 @@ class DateRangePicker extends Field
 
     protected bool | Closure $allowsOpenEnded = false;
 
+    protected bool | Closure $isClearDisabled = false;
+
+    /** @var array<string, array{from: string, to: string}> | Closure */
+    protected array | Closure $ranges = [];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -46,5 +51,38 @@ class DateRangePicker extends Field
         $this->allowsOpenEnded = $condition;
 
         return $this;
+    }
+
+    public function disableClear(bool | Closure $condition = true): static
+    {
+        $this->isClearDisabled = $condition;
+
+        return $this;
+    }
+
+    public function isClearDisabled(): bool
+    {
+        return $this->evaluate($this->isClearDisabled);
+    }
+
+    /** @param array<string, array{from: string, to: string}> | Closure $ranges */
+    public function ranges(array | Closure $ranges): static
+    {
+        $this->ranges = $ranges;
+
+        return $this;
+    }
+
+    /** @return array<string, array{from: string, to: string}> */
+    public function getRanges(): array
+    {
+        return array_filter(
+            $this->evaluate($this->ranges),
+            static function (mixed $value): bool {
+                $range = DateRange::parse($value);
+
+                return ($range['from'] ?? null) !== null && ($range['to'] ?? null) !== null;
+            },
+        );
     }
 }
