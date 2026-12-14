@@ -1,16 +1,16 @@
 # Filament Date Range
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/def-studio/filament-daterange.svg?style=flat-square)](https://packagist.org/packages/def-studio/filament-daterange)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/defstudio/filament-daterange.svg?style=flat-square)](https://packagist.org/packages/defstudio/filament-daterange)
 [![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/defstudio/filament-daterange/tests.yml?branch=5.x&label=tests&style=flat-square)](https://github.com/defstudio/filament-daterange/actions/workflows/tests.yml)
 [![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/defstudio/filament-daterange/fix-code-style.yml?branch=5.x&label=code%20style&style=flat-square)](https://github.com/defstudio/filament-daterange/actions/workflows/fix-code-style.yml)
-[![Total Downloads](https://img.shields.io/packagist/dt/def-studio/filament-daterange.svg?style=flat-square)](https://packagist.org/packages/def-studio/filament-daterange)
+[![Total Downloads](https://img.shields.io/packagist/dt/defstudio/filament-daterange.svg?style=flat-square)](https://packagist.org/packages/defstudio/filament-daterange)
 
 Choose a start and end date in one calendar, or use the same picker to filter a Filament table by date. This package supports Filament 5.
 
 ## Installation
 
 ```bash
-composer require def-studio/filament-daterange
+composer require defstudio/filament-daterange
 php artisan filament:assets
 ```
 

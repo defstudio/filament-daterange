@@ -23,6 +23,6 @@ class FilamentDaterangeServiceProvider extends PackageServiceProvider
         FilamentAsset::register([
             AlpineComponent::make('date-range-picker', __DIR__ . '/../resources/dist/date-range-picker.js'),
             Css::make('date-range-picker', __DIR__ . '/../resources/dist/date-range-picker.css'),
-        ], 'def-studio/filament-daterange');
+        ], 'defstudio/filament-daterange');
     }
 }

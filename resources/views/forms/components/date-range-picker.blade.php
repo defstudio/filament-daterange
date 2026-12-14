@@ -24,7 +24,7 @@
         {{ $getExtraAttributeBag()->class(['fi-date-range']) }}
         wire:key="{{ $id }}-{{ sha1(serialize([$ranges, $clearDisabled])) }}"
         x-load
-        x-load-src="{{ FilamentAsset::getAlpineComponentSrc('date-range-picker', 'def-studio/filament-daterange') }}"
+        x-load-src="{{ FilamentAsset::getAlpineComponentSrc('date-range-picker', 'defstudio/filament-daterange') }}"
         x-data="dateRangePicker({
             state: $wire.{{ $applyStateBindingModifiers('$entangle(' . Js::from($statePath) . ')') }},
             locale: @js(app()->getLocale()),
