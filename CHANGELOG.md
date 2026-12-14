@@ -2,6 +2,15 @@
 
 All notable changes to `filament-daterange` will be documented in this file.
 
+## 5.0.3 - 2026-12-14
+
+### What's Changed
+
+- **fix docs images** by fabio-ivona
+- **Update CHANGELOG** by fabio-ivona
+
+**Full Changelog**: https://github.com/defstudio/filament-daterange/compare/5.0.2...5.0.3
+
 ## 5.0.2 - 2026-12-14
 
 ### What's Changed
