@@ -9,6 +9,8 @@ Choose a start and end date in one calendar, or use the same picker to filter a 
 
 ## Installation
 
+The minimum supported PHP version is 8.3.
+
 ```bash
 composer require defstudio/filament-daterange
 php artisan filament:assets
