@@ -147,6 +147,13 @@
     font-weight: 600;
 }
 
+/* Filament 3 can supply a select chevron image after the picker resets its background. */
+.fi-date-range select:is(.fi-date-range-presets, .fi-date-range-month) {
+    appearance: auto;
+    background-image: none;
+    padding-inline-end: 0.5rem;
+}
+
 .fi-date-range-navigation input {
     padding-inline: 0.25rem;
     text-align: center;
