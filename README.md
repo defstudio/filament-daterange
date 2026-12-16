@@ -1,18 +1,18 @@
 # Filament Date Range
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/defstudio/filament-daterange.svg?style=flat-square)](https://packagist.org/packages/defstudio/filament-daterange)
-[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/defstudio/filament-daterange/tests.yml?branch=5.x&label=tests&style=flat-square)](https://github.com/defstudio/filament-daterange/actions/workflows/tests.yml)
-[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/defstudio/filament-daterange/fix-code-style.yml?branch=5.x&label=code%20style&style=flat-square)](https://github.com/defstudio/filament-daterange/actions/workflows/fix-code-style.yml)
+[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/defstudio/filament-daterange/tests.yml?branch=4.x&label=tests&style=flat-square)](https://github.com/defstudio/filament-daterange/actions/workflows/tests.yml)
+[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/defstudio/filament-daterange/fix-code-style.yml?branch=4.x&label=code%20style&style=flat-square)](https://github.com/defstudio/filament-daterange/actions/workflows/fix-code-style.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/defstudio/filament-daterange.svg?style=flat-square)](https://packagist.org/packages/defstudio/filament-daterange)
 
-Choose a start and end date in one calendar, or use the same picker to filter a Filament table by date. This package supports Filament 5.
+Choose a start and end date in one calendar, or use the same picker to filter a Filament table by date. This branch supports Filament 4.x.
 
 ## Installation
 
 The minimum supported PHP version is 8.3.
 
 ```bash
-composer require defstudio/filament-daterange
+composer require "defstudio/filament-daterange:^4.0"
 php artisan filament:assets
 ```
 
@@ -89,6 +89,10 @@ npm run build
 composer test
 composer analyse
 ```
+
+## Releases
+
+Create release tags such as `4.0.0` from the `4.x` branch. The release workflow updates this branch’s changelog. When publishing on GitHub, keep the 5.x release marked as latest.
 
 ## Changelog
 
