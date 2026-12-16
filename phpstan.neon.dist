@@ -4,6 +4,8 @@ includes:
 
 parameters:
     level: 4
+    bootstrapFiles:
+        - tests/bootstrap-phpstan.php
     paths:
         - src
     tmpDir: build/phpstan
