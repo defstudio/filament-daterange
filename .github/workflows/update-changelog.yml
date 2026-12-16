@@ -9,26 +9,27 @@ permissions:
 
 jobs:
   update:
+    if: startsWith(github.ref_name, '3.')
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: '3.x'
           persist-credentials: false
 
       - name: Update Changelog
         uses: stefanzweifel/changelog-updater-action@f7c43fed0c8760b25199be6eae5c28fc22830ec6 # v1.13.3
         with:
-          latest-version: ${{ github.event.release.name }}
+          latest-version: ${{ github.event.release.tag_name }}
           release-notes: ${{ github.event.release.body }}
 
       - name: Commit updated CHANGELOG
         id: commit
         uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
         with:
-          branch: ${{ github.event.repository.default_branch }}
+          branch: '3.x'
           commit_message: Update CHANGELOG
           file_pattern: CHANGELOG.md
           skip_fetch: true
@@ -38,7 +39,7 @@ jobs:
       - name: Push updated CHANGELOG
         if: steps.commit.outputs.changes_detected == 'true'
         env:
-          BRANCH: ${{ github.event.repository.default_branch }}
+          BRANCH: '3.x'
           GH_TOKEN: ${{ github.token }}
         run: |
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \

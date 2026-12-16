@@ -3,14 +3,14 @@
 namespace DefStudio\FilamentDaterange\Tests\Fixtures;
 
 use DefStudio\FilamentDaterange\Forms\Components\DateRangePicker;
-use Filament\Schemas\Concerns\InteractsWithSchemas;
-use Filament\Schemas\Contracts\HasSchemas;
-use Filament\Schemas\Schema;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Forms\Form;
 use Livewire\Component;
 
-class RangeForm extends Component implements HasSchemas
+class RangeForm extends Component implements HasForms
 {
-    use InteractsWithSchemas;
+    use InteractsWithForms;
 
     public array $data = [];
 
@@ -25,10 +25,10 @@ class RangeForm extends Component implements HasSchemas
         $this->form->fill(['period' => $this->initialRange]);
     }
 
-    public function form(Schema $schema): Schema
+    public function form(Form $form): Form
     {
-        return $schema
-            ->components([DateRangePicker::make('period')->required($this->required)])
+        return $form
+            ->schema([DateRangePicker::make('period')->required($this->required)])
             ->statePath('data');
     }
 

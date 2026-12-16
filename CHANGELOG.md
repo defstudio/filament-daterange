@@ -1,55 +1,7 @@
 # Changelog
 
-All notable changes to `filament-daterange` will be documented in this file.
-
-## 5.0.5 - 2026-12-15
-
-**Full Changelog**: https://github.com/defstudio/filament-daterange/compare/5.0.4...5.0.5
-
-## 5.0.4 - 2026-12-14
-
-### What's Changed
-
-- **fix tests** by fabio-ivona
-- **Update CHANGELOG** by fabio-ivona
-
-**Full Changelog**: https://github.com/defstudio/filament-daterange/compare/5.0.3...5.0.4
-
-## 5.0.3 - 2026-12-14
-
-### What's Changed
-
-- **fix docs images** by fabio-ivona
-- **Update CHANGELOG** by fabio-ivona
-
-**Full Changelog**: https://github.com/defstudio/filament-daterange/compare/5.0.2...5.0.3
-
-## 5.0.2 - 2026-12-14
-
-### What's Changed
-
-- **fix vendor name** by fabio-ivona
-- **Update CHANGELOG** by fabio-ivona
-
-**Full Changelog**: https://github.com/defstudio/filament-daterange/compare/5.0.1...5.0.2
-
-## 5.0.1 - 2026-12-11
-
-### What's Changed
-
-- **add clear button to date range picker** by fabio-ivona
-- **Merge remote-tracking branch 'origin/5.x' into 5.x** by fabio-ivona
-- **fix changelog update workflow credentials** by fabio-ivona
-- **Update CHANGELOG** by fabio-ivona
-
-**Full Changelog**: https://github.com/defstudio/filament-daterange/compare/5.0.0...5.0.1
-
-## 5.0.0 - 2026-12-11
-
-**Full Changelog**: https://github.com/defstudio/filament-daterange/commits/5.0.0
+All notable changes to the `3.x` series of `filament-daterange` will be documented in this file.
 
 ## Unreleased
 
-- Add a Filament 5 form field for selecting a date range in one calendar.
-- Add a table filter for date and timestamp columns with optional start and end dates.
-- Add English and Italian translations for the picker and filter.
+- Add the date range form field and table filter for Filament 3.

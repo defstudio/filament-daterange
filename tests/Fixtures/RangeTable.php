@@ -3,20 +3,17 @@
 namespace DefStudio\FilamentDaterange\Tests\Fixtures;
 
 use DefStudio\FilamentDaterange\Tables\Filters\DateRangeFilter;
-use Filament\Actions\Concerns\InteractsWithActions;
-use Filament\Actions\Contracts\HasActions;
-use Filament\Schemas\Concerns\InteractsWithSchemas;
-use Filament\Schemas\Contracts\HasSchemas;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Livewire\Component;
 
-class RangeTable extends Component implements HasActions, HasSchemas, HasTable
+class RangeTable extends Component implements HasForms, HasTable
 {
-    use InteractsWithActions;
-    use InteractsWithSchemas;
+    use InteractsWithForms;
     use InteractsWithTable;
 
     public bool $deferFilters = true;

@@ -8,7 +8,6 @@ use DefStudio\FilamentDaterange\Forms\Components\DateRangePicker;
 use DefStudio\FilamentDaterange\Support\DateRange;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\Indicator;
-use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 
 class DateRangeFilter extends BaseFilter
@@ -30,7 +29,7 @@ class DateRangeFilter extends BaseFilter
     {
         parent::setUp();
 
-        $this->schema(fn (): array => [
+        $this->form(fn (): array => [
             DateRangePicker::make('range')
                 ->label($this->getLabel())
                 ->allowOpenEnded()
@@ -70,13 +69,7 @@ class DateRangeFilter extends BaseFilter
                 default => $this->formatDate($range['from']) . ' – ' . $this->formatDate($range['to']),
             };
 
-            $filterLabel = $this->getLabel();
-
-            if ($filterLabel instanceof Htmlable) {
-                $filterLabel = html_entity_decode(strip_tags($filterLabel->toHtml()), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-            }
-
-            return Indicator::make($filterLabel . ': ' . $label);
+            return Indicator::make($this->getLabel() . ': ' . $label);
         });
     }
 

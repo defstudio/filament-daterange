@@ -1,20 +1,20 @@
 .fi-date-range {
     --fi-range-surface: var(--color-white, #fff);
-    --fi-range-text: var(--color-gray-950, #111827);
-    --fi-range-secondary: var(--color-gray-600, #4b5563);
-    --fi-range-border: var(--color-gray-200, #e5e7eb);
-    --fi-range-accent: var(--color-primary-700, #1d4ed8);
+    --fi-range-text: rgb(var(--gray-950, 17, 24, 39));
+    --fi-range-secondary: rgb(var(--gray-600, 75, 85, 99));
+    --fi-range-border: rgb(var(--gray-200, 229, 231, 235));
+    --fi-range-accent: rgb(var(--primary-700, 29, 78, 216));
     --fi-range-tint: color-mix(in srgb, var(--fi-range-accent) 10%, var(--fi-range-surface));
     --fi-range-hover: color-mix(in srgb, var(--fi-range-text) 6%, var(--fi-range-surface));
     --fi-range-selected-text: var(--fi-range-surface);
 }
 
 .dark .fi-date-range {
-    --fi-range-surface: var(--color-gray-900, #111827);
+    --fi-range-surface: rgb(var(--gray-900, 17, 24, 39));
     --fi-range-text: var(--color-white, #fff);
-    --fi-range-secondary: var(--color-gray-400, #9ca3af);
-    --fi-range-border: var(--color-gray-700, #374151);
-    --fi-range-accent: var(--color-primary-400, #60a5fa);
+    --fi-range-secondary: rgb(var(--gray-400, 156, 163, 175));
+    --fi-range-border: rgb(var(--gray-700, 55, 65, 81));
+    --fi-range-accent: rgb(var(--primary-400, 96, 165, 250));
 }
 
 .fi-date-range-input {
