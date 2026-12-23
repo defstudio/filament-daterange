@@ -2,6 +2,19 @@
 
 All notable changes to `filament-daterange` will be documented in this file.
 
+## 5.0.7 - 2026-12-23
+
+### What's Changed
+
+* Bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 by @dependabot\[bot\] in https://github.com/defstudio/filament-daterange/pull/2
+* Bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 by @dependabot\[bot\] in https://github.com/defstudio/filament-daterange/pull/1
+
+### New Contributors
+
+* @dependabot\[bot\] made their first contribution in https://github.com/defstudio/filament-daterange/pull/2
+
+**Full Changelog**: https://github.com/defstudio/filament-daterange/compare/5.0.6...5.0.7
+
 ## 5.0.6 - 2026-12-16
 
 **Full Changelog**: https://github.com/defstudio/filament-daterange/compare/5.0.5...5.0.6
