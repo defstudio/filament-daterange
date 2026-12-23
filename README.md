@@ -18,6 +18,12 @@ php artisan filament:assets
 
 Laravel discovers the package automatically. The asset command publishes the calendar's JavaScript and CSS to the application's public directory. Run it when deploying a new version of the package.
 
+## Documentation
+
+An extensive documentation is available at
+
+https://docs.defstudio.it/filament-daterange
+
 ## Form field
 
 <img src="images/date-range-picker-en.png" width="460" alt="Form field with a March date range selected and the From and To controls visible">
